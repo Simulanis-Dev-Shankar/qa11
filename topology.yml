@@ -1,0 +1,38 @@
+name: qa11
+hosts:
+  - name: linux-host
+    base_box:
+      image: Ubuntu-JuiceShop-Application
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+    hidden: false
+  - name: linux-host-2
+    base_box:
+      image: debian-12-lightweight
+      mgmt_user: debian
+    flavor: crczp.medium
+    hidden: false
+routers:
+  - name: router
+    base_box:
+      image: OPNsense-Firewall
+      mgmt_user: ubuntu
+    flavor: test.small
+    hidden: false
+networks:
+  - name: subnet-zone
+    cidr: 10.20.2.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: linux-host
+    network: subnet-zone
+    ip: 10.20.2.2
+  - host: linux-host-2
+    network: subnet-zone
+    ip: 10.20.2.3
+router_mappings:
+  - router: router
+    network: subnet-zone
+    ip: 10.20.2.1
+groups: []
